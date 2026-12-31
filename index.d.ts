@@ -2,6 +2,7 @@ export class Node {
   type: string;
   args: any[];
   name?: string;
+  sub?: Node;
   value?: number;
   operatorType?: 'infix' | 'postfix' | 'prefix';
   isBuiltin?: boolean;
