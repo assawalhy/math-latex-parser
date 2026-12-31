@@ -530,7 +530,10 @@ Name "name" =
 
 SubName =
   _ "_" _ w:Alphanumeric { return createNode("id", null, { name: w }) } /
-  _ "_" _ "{" _ n:Name _ "}" { return n }
+  _ "_" _ "{" _ n:(SubscriptLabel / Name) _ "}" { return n }
+
+SubscriptLabel =
+  name:$(Alphanumeric+) &(_ "}") { return createNode("id", null, { name }) }
 
 Alphanumeric "letter or number"  = [a-zA-Z0-9]
 

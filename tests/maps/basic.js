@@ -47,6 +47,33 @@ module.exports = [
     ]),
   },
 
+  {
+    title: "keep a braced subscript on one identifier",
+    tex: "x_{vt}",
+    struct: node.id("x", { sub: node.id("vt") }),
+  },
+  {
+    title: "bind the subscript before exponentiation",
+    tex: "x_{a12}^2",
+    struct: node.op("^", [node.id("x", { sub: node.id("a12") }), 2]),
+  },
+  {
+    title: "limit an unbraced subscript to one character",
+    tex: "x_vt",
+    struct: node.am([node.id("x", { sub: node.id("v") }), "t"]),
+  },
+  {
+    title: "preserve nested subscripts",
+    tex: "x_{i_j}",
+    struct: node.id("x", { sub: node.id("i", { sub: node.id("j") }) }),
+  },
+  {
+    title: "reject empty subscripts",
+    tex: "x_{}",
+    error: true,
+    errorType: "syntax",
+  },
+
   // ----------------------------------
   //         prefix operators
   // ----------------------------------
